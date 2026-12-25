@@ -1,7 +1,17 @@
 {
 	"name": "crab-react-for-stream",
+	"description": "Transparent OBS Browser Source overlay that triggers animated crab reactions from Kick live chat (SvelteKit + TypeScript)",
 	"version": "0.0.1",
 	"private": true,
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/jlucashoffman/crab-react-for-stream.git"
+	},
+	"homepage": "https://github.com/jlucashoffman/crab-react-for-stream#readme",
+	"bugs": {
+		"url": "https://github.com/jlucashoffman/crab-react-for-stream/issues"
+	},
 	"type": "module",
 	"imports": {
 		"#lib": "./src/lib/index.js",
@@ -11,6 +21,7 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
+		"test": "node --test src/lib/crab.test.ts",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
