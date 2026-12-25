@@ -1,6 +1,6 @@
 # 🦀 crab-react-for-stream
 
-Overlay transparente para OBS feito com **SvelteKit**, **Svelte 5** e **TypeScript** que escuta o chat ao vivo da **Kick** e faz o emoji `🦀` subir e balançar para a esquerda e para a direita na tela — no estilo das reações do Google Meet.
+Overlay transparente para OBS feito com **SvelteKit**, **Svelte 5** e **TypeScript** que escuta o chat ao vivo da **Kick** e faz o emoji `🦀` atravessar a tela da direita para a esquerda girando levemente como um volante — com **1 caranguejo por mensagem** e fila FIFO para múltiplas mensagens.
 
 ## Como rodar
 

@@ -37,8 +37,8 @@
 		<div class="eyebrow">OBS Browser Source · Kick</div>
 		<h1>{CRAB_EMOJI} Crab Overlay</h1>
 		<p class="subtitle">
-			Cada mensagem com {CRAB_EMOJI} no chat ao vivo da Kick faz um caranguejo atravessar a tela
-			balançando no estilo das reações do Google Meet.
+			Cada mensagem com {CRAB_EMOJI} no chat ao vivo da Kick envia 1 caranguejo (com fila) que
+			atravessa a tela da direita para a esquerda girando como um volante.
 		</p>
 
 		<label class="field">
@@ -63,13 +63,13 @@
 			<div class="actions">
 				<a class="btn primary" href={overlayPath}>Abrir Overlay</a>
 				<a class="btn" href={`${overlayPath}?debug=1`}>Abrir com Debug</a>
-				<button type="button" class="btn" onclick={() => overlay?.spawn(3)}>
+				<button type="button" class="btn" onclick={() => overlay?.enqueue(3)}>
 					Testar animação {CRAB_EMOJI}
 				</button>
 			</div>
 		{:else}
 			<div class="actions">
-				<button type="button" class="btn primary" onclick={() => overlay?.spawn(3)}>
+				<button type="button" class="btn primary" onclick={() => overlay?.enqueue(3)}>
 					Testar animação {CRAB_EMOJI}
 				</button>
 			</div>

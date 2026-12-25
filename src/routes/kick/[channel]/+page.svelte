@@ -14,7 +14,6 @@
 	interface CrabEventPayload {
 		id: string;
 		username: string;
-		count: number;
 		timestamp: string;
 	}
 
@@ -22,7 +21,7 @@
 		id: string;
 		username: string;
 		content: string;
-		crabs: number;
+		hasCrab: boolean;
 	}
 
 	const channel = $derived((page.params.channel ?? '').trim());
@@ -43,7 +42,7 @@
 
 	onMount(() => {
 		if (demo) {
-			overlay?.spawn(3);
+			overlay?.enqueue(3);
 		}
 	});
 
@@ -60,10 +59,9 @@
 
 		eventSource.addEventListener('crab', (event) => {
 			try {
-				const payload = JSON.parse((event as MessageEvent<string>).data) as CrabEventPayload;
-				const count = Math.max(1, Number(payload.count) || 1);
-				totalCrabs += count;
-				overlay?.spawn(count);
+				JSON.parse((event as MessageEvent<string>).data) as CrabEventPayload;
+				totalCrabs += 1;
+				overlay?.enqueue(1);
 			} catch {
 				// Ignora frame malformado
 			}
@@ -117,14 +115,14 @@
 		<p class="debug-status">{status.message ?? status.state}</p>
 
 		<div class="debug-actions">
-			<button type="button" onclick={() => overlay?.spawn(1)}>Testar {CRAB_EMOJI}</button>
-			<button type="button" onclick={() => overlay?.spawn(3)}>Rajada x3</button>
+			<button type="button" onclick={() => overlay?.enqueue(1)}>Testar {CRAB_EMOJI}</button>
+			<button type="button" onclick={() => overlay?.enqueue(5)}>Fila x5</button>
 		</div>
 
 		{#if recentMessages.length > 0}
 			<ul class="debug-log">
 				{#each recentMessages as msg (msg.id)}
-					<li class={{ 'has-crab': msg.crabs > 0 }}>
+					<li class={{ 'has-crab': msg.hasCrab }}>
 						<span class="user">{msg.username}:</span>
 						<span class="text">{msg.content}</span>
 					</li>

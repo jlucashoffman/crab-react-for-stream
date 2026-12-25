@@ -1,4 +1,4 @@
-import { countCrabs } from '#lib/crab.ts';
+import { hasCrab } from '#lib/crab.ts';
 import { kickProvider, normalizeKickChannel } from '#lib/server/providers/kick.ts';
 import type { RequestHandler } from './$types';
 
@@ -76,12 +76,11 @@ export const GET: RequestHandler = async ({ params, url, request }) => {
 						safeSend('status', status);
 					},
 					onMessage(msg) {
-						const count = countCrabs(msg.content);
-						if (count > 0) {
+						const triggered = hasCrab(msg.content);
+						if (triggered) {
 							safeSend('crab', {
 								id: msg.id,
 								username: msg.username,
-								count,
 								timestamp: msg.timestamp
 							});
 						}
@@ -90,7 +89,7 @@ export const GET: RequestHandler = async ({ params, url, request }) => {
 								id: msg.id,
 								username: msg.username,
 								content: msg.content,
-								crabs: count,
+								hasCrab: triggered,
 								timestamp: msg.timestamp
 							});
 						}
